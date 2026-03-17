@@ -1,0 +1,103 @@
+Assignment 1
+1.
+mysql> create table SALESPEOPLE(
+    -> snum int (4),
+    -> sname varchar(10),
+    -> city varchar(10),
+    -> comm float(3,2));
+mysql> insert into SALESPEOPLE values (1001,'Peel','London',.12);
+mysql> insert into SALESPEOPLE values (1002,'Serres','San Jose',.13),(1004,'Motika','London',.11),(1007,'Rifkin','Barcelona',.15),(1003,'Axelrod','New York',.10);
+mysql> select *from SALESPEOPLE;
++------+---------+-----------+------+
+| snum | sname   | city      | comm |
++------+---------+-----------+------+
+| 1001 | Peel    | London    | 0.12 |
+| 1002 | Serres  | San Jose  | 0.13 |
+| 1004 | Motika  | London    | 0.11 |
+| 1007 | Rifkin  | Barcelona | 0.15 |
+| 1003 | Axelrod | New York  | 0.10 |
++------+---------+-----------+------+
+5 rows in set (0.01 sec)
+2.
+mysql> create table CUSTOMERS(
+    -> Cnum int(4),Cname varchar(10),City varchar(10),Rating int(4),Snum int(4));
+Query OK, 0 rows affected, 3 warnings (0.14 sec)
+
+mysql> insert into CUSTOMERS values (2001,'Hoffman','London',100,1001),(2002,'Giovanni','Rome',200,1003),(2003,'Liu','San Jose',200,1002),(2004,'Grass','Berlin',300,1002),(2006,'Clemens','London',100,1001),(2008,'Cisneros','San Jose',300,1007),(2008,'Cisneros','San Jose',300,1007),(2007,'Pereria','Rome',100,1004);
+Query OK, 8 rows affected (0.02 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> select *from CUSTOMERS;
++------+----------+----------+--------+------+
+| Cnum | Cname    | City     | Rating | Snum |
++------+----------+----------+--------+------+
+| 2001 | Hoffman  | London   |    100 | 1001 |
+| 2002 | Giovanni | Rome     |    200 | 1003 |
+| 2003 | Liu      | San Jose |    200 | 1002 |
+| 2004 | Grass    | Berlin   |    300 | 1002 |
+| 2006 | Clemens  | London   |    100 | 1001 |
+| 2008 | Cisneros | San Jose |    300 | 1007 |
+| 2008 | Cisneros | San Jose |    300 | 1007 |
+| 2007 | Pereria  | Rome     |    100 | 1004 |
++------+----------+----------+--------+------+
+8 rows in set (0.00 sec)
+
+3.
+mysql> create table ORDERS(
+    -> ONUM int(4), AMT float(7,2),ODATE date,Cnum int(4),Snum int(4));
+Query OK, 0 rows affected, 4 warnings (0.03 sec)
+mysql> insert into ORDERS values (3001,18.69,'1990-10-03',2008,1007);
+mysql> insert into ORDERS values(3003, 767.19,'1990-10-03',2001,1001),(3002,1900.10,'1990-10-03',2001,1001),(3005,5160.45,'1990-10-03',2003,1002),(3006,1098.16,'1990-10-03',2008,1007),(3009,1713.23,'1990-10-04',2002,1003),(3007,75.75,'1990-10-04',2004,1002),(3008,1309.95,'1990-10-05',2006,1001),(3010,1309.95,'1990-10-06',2004,1002),(3011,9891.88,'1990-10-06',2006,1001);
+Query OK, 9 rows affected (0.03 sec)
+
+mysql> select* from ORDERS;
++------+---------+------------+------+------+
+| ONUM | AMT     | ODATE      | Cnum | Snum |
++------+---------+------------+------+------+
+| 3001 |   18.69 | 1990-10-03 | 2008 | 1007 |
+| 3003 |  767.19 | 1990-10-03 | 2001 | 1001 |
+| 3002 | 1900.10 | 1990-10-03 | 2001 | 1001 |
+| 3005 | 5160.45 | 1990-10-03 | 2003 | 1002 |
+| 3006 | 1098.16 | 1990-10-03 | 2008 | 1007 |
+| 3009 | 1713.23 | 1990-10-04 | 2002 | 1003 |
+| 3007 |   75.75 | 1990-10-04 | 2004 | 1002 |
+| 3008 | 1309.95 | 1990-10-05 | 2006 | 1001 |
+| 3010 | 1309.95 | 1990-10-06 | 2004 | 1002 |
+| 3011 | 9891.88 | 1990-10-06 | 2006 | 1001 |
++------+---------+------------+------+------+
+
+Assignment 2 -
+1.CustomerID.
+2.Raiting.
+3.Record/tuple and Feild/Attribute.
+4.
+
+Assignment 3-
+1.Yes
+2.Dml 
+
+Assignment 4-
+1.select ordernumber,amount,date
+from Order;
+2. select 8 from customers -> where Snum ='1001';
+3. select City,sname ,snum, Comm from salespeople ;
+4. select rating ,cname from customers 
+   where City='San Jose';
+5. select distinct Snum from Orders;
+
+Assignment 5 
+
+1. select where from orders 
+ where Amt > 1000;
+2. select Sname City from salespeople 
+   where city - ' London ' and comm > '10';
+3. select * from customers
+  where ratings > 100 0R -' Rome ',
+4. select *from orders 
+   where (amt< 1000 Or 
+   NOT (odate ='1990-10-03'
+   AND (num>2003));
+5. Select*from Orders
+   where NOT ((odate ='1990-10-03'
+   or snum > 1006) And amt >= 1500);
+6. select* from salespeople;
